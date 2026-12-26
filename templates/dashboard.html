@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Smart Crop Disease Detection</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #d9f7b8,
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at bottom right,
+                    #bdebf5,
+                    transparent 40%
+                ),
+                linear-gradient(
+                    135deg,
+                    #eefbdc,
+                    #d9f6f5
+                );
+
+            color: #073b2a;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+
+            width: 88%;
+
+            margin: 22px auto;
+
+            padding: 15px 25px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            background: #07552f;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 12px 30px rgba(0,70,40,0.25);
+        }
+
+
+        .logo {
+
+            color: white;
+
+            font-size: 23px;
+
+            font-weight: 700;
+        }
+
+
+        .logo span {
+
+            color: #8eea0b;
+        }
+
+
+        /* ================= LOGOUT ================= */
+
+        .logout {
+
+            text-decoration: none;
+
+            background: #8eea0b;
+
+            color: #063c24;
+
+            padding: 12px 20px;
+
+            border-radius: 12px;
+
+            font-weight: 700;
+
+            transition: 0.3s;
+        }
+
+
+        .logout:hover {
+
+            background: #a6f52c;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* ================= DASHBOARD ================= */
+
+        .dashboard {
+
+            width: 88%;
+
+            max-width: 1100px;
+
+            margin: 70px auto;
+
+            text-align: center;
+        }
+
+
+        .dashboard h1 {
+
+            font-size: 42px;
+
+            color: #07552f;
+
+            margin-bottom: 15px;
+        }
+
+
+        .dashboard > p {
+
+            font-size: 18px;
+
+            color: #52665a;
+
+            margin-bottom: 40px;
+        }
+
+
+        /* ================= WELCOME CARD ================= */
+
+        .welcome-card {
+
+            background: rgba(255,255,255,0.85);
+
+            border-radius: 25px;
+
+            padding: 45px;
+
+            box-shadow:
+                0 20px 50px rgba(0,80,50,0.15);
+
+            backdrop-filter: blur(10px);
+        }
+
+
+        .welcome-card h2 {
+
+            color: #07552f;
+
+            margin-bottom: 15px;
+
+            font-size: 28px;
+        }
+
+
+        .welcome-card p {
+
+            color: #52665a;
+
+            font-size: 17px;
+
+            line-height: 1.6;
+
+            margin-bottom: 10px;
+        }
+
+
+        .welcome-card .emoji {
+
+            font-size: 65px;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* ================= START BUTTON ================= */
+
+        .start-btn {
+
+            display: inline-block;
+
+            margin-top: 25px;
+
+            padding: 15px 30px;
+
+            border-radius: 14px;
+
+            background: linear-gradient(
+                135deg,
+                #07552f,
+                #179447
+            );
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+            font-size: 17px;
+
+            box-shadow:
+                0 8px 20px rgba(7,85,47,0.25);
+
+            transition: 0.3s;
+        }
+
+
+        .start-btn:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 12px 25px rgba(7,85,47,0.35);
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+
+                width: 94%;
+
+                padding: 14px 16px;
+            }
+
+
+            .logo {
+
+                font-size: 18px;
+            }
+
+
+            .logout {
+
+                padding: 10px 14px;
+
+                font-size: 14px;
+            }
+
+
+            .dashboard {
+
+                width: 94%;
+
+                margin: 50px auto;
+            }
+
+
+            .dashboard h1 {
+
+                font-size: 32px;
+            }
+
+
+            .welcome-card {
+
+                padding: 30px 20px;
+            }
+
+
+            .welcome-card h2 {
+
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            🌱 Smart <span>Crop Disease</span> Detection
+
+        </div>
+
+
+        <a href="/logout" class="logout">
+
+            Logout
+
+        </a>
+
+    </nav>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <main class="dashboard">
+
+
+        <h1>
+
+            Welcome, {{ name }}! 🌱
+
+        </h1>
+
+
+        <p>
+
+            Your Smart Agriculture Dashboard
+
+        </p>
+
+
+        <!-- WELCOME CARD -->
+
+        <div class="welcome-card">
+
+
+            <div class="emoji">
+
+                🌿
+
+            </div>
+
+
+            <h2>
+
+                Ready to Protect Your Crops?
+
+            </h2>
+
+
+            <p>
+
+                Upload a crop leaf image and our AI system
+                will analyze it for possible diseases.
+
+            </p>
+
+
+            <!-- START DISEASE DETECTION -->
+
+            <a href="/detect" class="start-btn">
+
+                🔬 Start Disease Detection 🤖
+
+            </a>
+
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>

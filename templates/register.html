@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Smart Crop Disease Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/register.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🌱
+            </div>
+
+            <div>
+                <span>Smart <b>Crop Disease</b></span>
+                <span>Detection</span>
+            </div>
+
+        </div>
+
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="/">🏠 Home</a>
+            </li>
+
+            <li>
+                <a href="/about">ℹ️ About</a>
+            </li>
+
+            <li>
+                <a href="/contact">📞 Contact</a>
+            </li>
+
+            <li>
+                <a href="/login">🔐 Login</a>
+            </li>
+
+            <li>
+                <a href="/register" class="active register-btn">
+                    📝 Register
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- REGISTER SECTION -->
+
+    <section class="register-section">
+
+        <div class="register-container">
+
+
+            <!-- LEFT SIDE -->
+
+            <div class="register-info">
+
+                <div class="plant-icon">
+                    🌱
+                </div>
+
+                <h1>Join Smart Agriculture</h1>
+
+                <p>
+                    Create your account and start using
+                    AI-powered crop disease detection to
+                    protect your crops.
+                </p>
+
+
+                <div class="features">
+
+                    <div>🌿 Smart Crop Monitoring</div>
+
+                    <div>🤖 AI Disease Detection</div>
+
+                    <div>🔬 Instant Disease Analysis</div>
+
+                    <div>💡 Smart Treatment Suggestions</div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="register-card">
+
+                <h2>Create Account</h2>
+
+                <p class="subtitle">
+                    Register to get started with Smart Crop Disease Detection.
+                </p>
+
+
+                {% with messages = get_flashed_messages() %}
+
+                    {% if messages %}
+
+                        {% for message in messages %}
+
+                            <div class="message">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+
+                <form action="/register" method="POST">
+
+
+                    <!-- NAME -->
+
+                    <div class="input-group">
+
+                        <label for="name">
+                            👤 Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="input-group">
+
+                        <label for="email">
+                            📧 Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="input-group">
+
+                        <label for="password">
+                            🔒 Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="input-group">
+
+                        <label for="confirm_password">
+                            🔒 Confirm Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Confirm your password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button type="submit" class="register-main-btn">
+
+                        Create Account 🌱
+
+                    </button>
+
+                </form>
+
+
+                <p class="login-text">
+
+                    Already have an account?
+
+                    <a href="/login">
+                        Login here
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

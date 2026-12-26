@@ -1,0 +1,1407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Crop Disease Detection</title>
+
+
+    <style>
+
+        /* ===============================
+           RESET
+        =============================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        /* ===============================
+           BODY
+        =============================== */
+
+        body {
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+
+            color: #123d29;
+
+            background:
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(255, 226, 150, 0.75),
+                    transparent 28%
+                ),
+
+                radial-gradient(
+                    circle at 90% 15%,
+                    rgba(180, 230, 255, 0.8),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #e8f8ee 0%,
+                    #f7fff8 45%,
+                    #dff5e4 100%
+                );
+
+            position: relative;
+        }
+
+
+        /* ===============================
+           BACKGROUND DECORATION
+        =============================== */
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            width: 600px;
+
+            height: 600px;
+
+            left: -250px;
+
+            bottom: -250px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(57, 160, 70, 0.45),
+                    transparent 65%
+                );
+
+            border-radius: 50%;
+
+            pointer-events: none;
+        }
+
+
+        body::after {
+
+            content: "";
+
+            position: fixed;
+
+            width: 500px;
+
+            height: 500px;
+
+            right: -200px;
+
+            top: 150px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(115, 205, 70, 0.35),
+                    transparent 65%
+                );
+
+            border-radius: 50%;
+
+            pointer-events: none;
+        }
+
+
+        /* ===============================
+           NAVBAR
+        =============================== */
+
+        .navbar {
+
+            width: 94%;
+
+            max-width: 1400px;
+
+            margin: 22px auto;
+
+            padding: 12px 20px;
+
+            min-height: 76px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #063c25,
+                    #075b2d,
+                    #064a28
+                );
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 12px 30px rgba(0, 70, 30, 0.3);
+
+            position: relative;
+
+            z-index: 10;
+        }
+
+
+        /* LOGO */
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: white;
+        }
+
+
+        .logo-circle {
+
+            width: 52px;
+
+            height: 52px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            border-radius: 50%;
+
+            background: white;
+
+            font-size: 29px;
+        }
+
+
+        .logo-text {
+
+            font-size: 22px;
+
+            font-weight: bold;
+        }
+
+
+        .logo-text span {
+
+            color: #8ddd25;
+        }
+
+
+        /* NAVIGATION */
+
+        .nav-links {
+
+            list-style: none;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+        }
+
+
+        .nav-links a {
+
+            text-decoration: none;
+
+            color: white;
+
+            padding: 12px 17px;
+
+            border-radius: 12px;
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover {
+
+            background: rgba(255,255,255,0.12);
+        }
+
+
+        .nav-links .active {
+
+            background: rgba(100, 190, 70, 0.3);
+        }
+
+
+        .register {
+
+            background: #8cdd1d !important;
+
+            color: #073e21 !important;
+
+            padding: 12px 20px !important;
+        }
+
+
+        /* ===============================
+           HERO
+        =============================== */
+
+        .hero {
+
+            width: 88%;
+
+            max-width: 1250px;
+
+            margin: 80px auto 70px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 470px;
+
+            gap: 70px;
+
+            align-items: center;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        /* ===============================
+           LEFT HERO
+        =============================== */
+
+        .hero-left {
+
+            max-width: 620px;
+        }
+
+
+        .small-label {
+
+            display: inline-block;
+
+            padding: 10px 18px;
+
+            border: 1px solid #68b95a;
+
+            border-radius: 30px;
+
+            color: #258038;
+
+            background: rgba(255,255,255,0.65);
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            margin-bottom: 24px;
+        }
+
+
+        .hero-left h1 {
+
+            font-size: 57px;
+
+            line-height: 1.08;
+
+            color: #092f20;
+
+            margin-bottom: 25px;
+
+            letter-spacing: -1px;
+        }
+
+
+        .hero-left h1 span {
+
+            color: #16863e;
+        }
+
+
+        .hero-left p {
+
+            color: #526b60;
+
+            font-size: 18px;
+
+            line-height: 1.7;
+
+            max-width: 560px;
+
+            margin-bottom: 32px;
+        }
+
+
+        /* ===============================
+           SMALL FEATURES
+        =============================== */
+
+        .mini-features {
+
+            display: flex;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .mini-feature {
+
+            min-width: 145px;
+
+            padding: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            background: rgba(255,255,255,0.78);
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 8px 25px rgba(30,80,40,0.1);
+
+            color: #163d2b;
+
+            font-size: 14px;
+        }
+
+
+        .mini-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            border-radius: 50%;
+
+            background: #e0f5dc;
+
+            font-size: 23px;
+        }
+
+
+        /* ===============================
+           DETECTION CARD
+        =============================== */
+
+        .card {
+
+            background: rgba(255,255,255,0.97);
+
+            border-radius: 28px;
+
+            padding: 35px;
+
+            text-align: center;
+
+            box-shadow:
+                0 25px 60px rgba(20,80,40,0.2);
+
+            position: relative;
+        }
+
+
+        /* CARD TOP CIRCLE */
+
+        .card-logo {
+
+            width: 100px;
+
+            height: 100px;
+
+            margin: -75px auto 15px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 42px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #39a942,
+                    #8cdb22
+                );
+
+            border: 10px solid white;
+
+            box-shadow:
+                0 8px 25px rgba(40,120,50,0.25);
+        }
+
+
+        .card h2 {
+
+            color: #092f20;
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .divider {
+
+            color: #319847;
+
+            font-size: 17px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .card-description {
+
+            color: #66776e;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+
+            font-size: 15px;
+        }
+
+
+        /* ===============================
+           UPLOAD BOX
+        =============================== */
+
+        .upload {
+
+            display: block;
+
+            border: 2px dashed #55b85a;
+
+            border-radius: 18px;
+
+            padding: 28px 15px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #fbfffb,
+                    #effced
+                );
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .upload:hover {
+
+            border-color: #19843a;
+
+            background: #e9f8e7;
+
+            transform: translateY(-3px);
+        }
+
+
+        .upload-icon {
+
+            font-size: 43px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .upload h3 {
+
+            color: #103d28;
+
+            font-size: 19px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .upload p {
+
+            color: #65756d;
+
+            font-size: 14px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .upload span {
+
+            color: #929c96;
+
+            font-size: 12px;
+        }
+
+
+        input[type="file"] {
+
+            display: none;
+        }
+
+
+        /* ===============================
+           PREDICT BUTTON
+        =============================== */
+
+        .predict {
+
+            width: 100%;
+
+            height: 58px;
+
+            margin-top: 20px;
+
+            border: none;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #006b35,
+                    #39aa36,
+                    #83d51a
+                );
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 9px 20px rgba(20,130,50,0.25);
+
+            transition: 0.3s;
+        }
+
+
+        .predict:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 13px 27px rgba(20,130,50,0.35);
+        }
+
+
+        /* ===============================
+           SECURITY
+        =============================== */
+
+        .security {
+
+            margin-top: 17px;
+
+            color: #77837d;
+
+            font-size: 12px;
+        }
+
+
+        /* ===============================
+           WHY SECTION
+        =============================== */
+
+        .why {
+
+            width: 90%;
+
+            max-width: 1150px;
+
+            margin: 20px auto 70px;
+
+            text-align: center;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .why-small {
+
+            color: #23833a;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .why h2 {
+
+            font-size: 37px;
+
+            color: #10231a;
+
+            margin-bottom: 10px;
+        }
+
+
+        .why h2 span {
+
+            color: #218b3e;
+        }
+
+
+        .why-line {
+
+            color: #299444;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* ===============================
+           FEATURE CARDS
+        =============================== */
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 24px;
+        }
+
+
+        .info {
+
+            min-height: 275px;
+
+            padding: 30px 20px;
+
+            background: rgba(255,255,255,0.94);
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 12px 30px rgba(30,80,40,0.1);
+
+            transition: 0.3s;
+        }
+
+
+        .info:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 20px 40px rgba(30,80,40,0.16);
+        }
+
+
+        .info-icon {
+
+            width: 75px;
+
+            height: 75px;
+
+            margin: auto auto 18px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            border-radius: 50%;
+
+            font-size: 34px;
+        }
+
+
+        .green {
+
+            background: #dff5e2;
+        }
+
+
+        .blue {
+
+            background: #e2ecff;
+        }
+
+
+        .purple {
+
+            background: #eee2ff;
+        }
+
+
+        .orange {
+
+            background: #fff0d9;
+        }
+
+
+        .info h3 {
+
+            color: #153b29;
+
+            margin-bottom: 12px;
+
+            font-size: 17px;
+        }
+
+
+        .info p {
+
+            color: #697770;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        .line {
+
+            width: 55px;
+
+            height: 3px;
+
+            margin: 18px auto 0;
+
+            border-radius: 5px;
+        }
+
+
+        .line-green {
+            background: #159447;
+        }
+
+        .line-blue {
+            background: #3188e8;
+        }
+
+        .line-purple {
+            background: #8037e8;
+        }
+
+        .line-orange {
+            background: #ef9b18;
+        }
+
+
+        /* ===============================
+           BOTTOM GREEN DECORATION
+        =============================== */
+
+        .bottom {
+
+            width: 100%;
+
+            height: 85px;
+
+            background:
+                linear-gradient(
+                    175deg,
+                    transparent 25%,
+                    #217b36 26%,
+                    #217b36 48%,
+                    #54ad36 49%,
+                    #54ad36 72%,
+                    #8ad52e 73%
+                );
+
+            text-align: center;
+
+            color: white;
+
+            font-size: 25px;
+
+            padding-top: 35px;
+        }
+
+
+        /* ===============================
+           RESPONSIVE
+        =============================== */
+
+        @media(max-width: 1000px) {
+
+            .hero {
+
+                grid-template-columns: 1fr;
+
+                text-align: center;
+
+            }
+
+
+            .hero-left {
+
+                margin: auto;
+            }
+
+
+            .hero-left p {
+
+                margin-left: auto;
+
+                margin-right: auto;
+            }
+
+
+            .mini-features {
+
+                justify-content: center;
+            }
+
+
+            .card {
+
+                width: 470px;
+
+                max-width: 95%;
+
+                margin: 40px auto 0;
+            }
+
+
+            .cards {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+
+
+        @media(max-width: 650px) {
+
+            .navbar {
+
+                flex-direction: column;
+
+                gap: 15px;
+
+                padding: 15px;
+            }
+
+
+            .logo-text {
+
+                font-size: 18px;
+            }
+
+
+            .nav-links {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .nav-links a {
+
+                font-size: 13px;
+
+                padding: 8px 10px;
+            }
+
+
+            .hero {
+
+                width: 94%;
+
+                margin-top: 60px;
+            }
+
+
+            .hero-left h1 {
+
+                font-size: 39px;
+            }
+
+
+            .mini-features {
+
+                flex-direction: column;
+            }
+
+
+            .mini-feature {
+
+                justify-content: center;
+            }
+
+
+            .card {
+
+                padding: 25px 20px;
+            }
+
+
+            .cards {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .why h2 {
+
+                font-size: 28px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-circle">
+                🌱
+            </div>
+
+            <div class="logo-text">
+                Smart <span>Crop Disease</span> Detection
+            </div>
+
+        </div>
+
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="/" class="active">
+                    🏠 Home
+                </a>
+            </li>
+
+            <li>
+                <a href="/about">
+                    ℹ️ About
+                </a>
+            </li>
+
+            <li>
+                <a href="/contact">
+                    📞 Contact
+                </a>
+            </li>
+
+            <li>
+                <a href="/login">
+                    👤 Login
+                </a>
+            </li>
+
+            <li>
+                <a href="/register" class="register">
+                    👥 Register
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+
+        <!-- LEFT -->
+
+        <div class="hero-left">
+
+            <div class="small-label">
+                🌿 AI-POWERED AGRICULTURE
+            </div>
+
+
+            <h1>
+
+                Protect Your Crops
+
+                <br>
+
+                With
+                <span>Smart Detection</span>
+
+                🌿
+
+            </h1>
+
+
+            <p>
+
+                Identify plant diseases quickly using advanced
+                artificial intelligence. Upload a leaf image and
+                get an instant disease prediction.
+
+            </p>
+
+
+            <div class="mini-features">
+
+
+                <div class="mini-feature">
+
+                    <div class="mini-icon">
+                        ⚡
+                    </div>
+
+                    <div>
+                        <b>Fast</b><br>
+                        Detection
+                    </div>
+
+                </div>
+
+
+                <div class="mini-feature">
+
+                    <div class="mini-icon">
+                        ☝️
+                    </div>
+
+                    <div>
+                        <b>Easy</b><br>
+                        to Use
+                    </div>
+
+                </div>
+
+
+                <div class="mini-feature">
+
+                    <div class="mini-icon">
+                        🧠
+                    </div>
+
+                    <div>
+                        <b>Smart</b><br>
+                        Analysis
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT DETECTION CARD -->
+
+        <div class="card">
+
+
+            <div class="card-logo">
+                🌱
+            </div>
+
+
+            <h2>
+                Detect Crop Disease
+            </h2>
+
+
+            <div class="divider">
+                ─── 🌿 ───
+            </div>
+
+
+            <p class="card-description">
+
+                Upload a clear image of a plant leaf
+                <br>
+                to analyze its health.
+
+            </p>
+
+
+            <form
+                action="/predict"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+
+                <label
+                    class="upload"
+                    for="file"
+                >
+
+                    <div class="upload-icon">
+                        ☁️
+                    </div>
+
+                    <h3>
+                        Upload Leaf Image
+                    </h3>
+
+                    <p>
+                        Click here to choose an image
+                    </p>
+
+                    <span>
+                        JPG, JPEG or PNG
+                    </span>
+
+                </label>
+
+
+                <input
+                    type="file"
+                    id="file"
+                    name="file"
+                    accept="image/*"
+                    required
+                >
+
+
+                <button
+                    type="submit"
+                    class="predict"
+                >
+
+                    🔍 &nbsp;
+                    Predict Disease
+
+                </button>
+
+
+            </form>
+
+
+            <div class="security">
+
+                🛡️ Your image is used only for analysis
+                and is 100% secure.
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= WHY CHOOSE US ================= -->
+
+    <section class="why">
+
+
+        <div class="why-small">
+            🌿 &nbsp; WHY CHOOSE US? &nbsp; 🌿
+        </div>
+
+
+        <h2>
+
+            Smart Technology for
+            <span>Healthy Crops</span>
+
+        </h2>
+
+
+        <div class="why-line">
+            ───── 🌿 ─────
+        </div>
+
+
+        <div class="cards">
+
+
+            <div class="info">
+
+                <div class="info-icon green">
+                    🌱
+                </div>
+
+                <h3>
+                    Accurate Predictions
+                </h3>
+
+                <p>
+                    Advanced AI model ensures
+                    high accuracy in disease
+                    detection.
+                </p>
+
+                <div class="line line-green"></div>
+
+            </div>
+
+
+            <div class="info">
+
+                <div class="info-icon blue">
+                    🛡️
+                </div>
+
+                <h3>
+                    Secure & Private
+                </h3>
+
+                <p>
+                    Your data and images are
+                    completely safe and
+                    confidential.
+                </p>
+
+                <div class="line line-blue"></div>
+
+            </div>
+
+
+            <div class="info">
+
+                <div class="info-icon purple">
+                    ⚡
+                </div>
+
+                <h3>
+                    Instant Results
+                </h3>
+
+                <p>
+                    Get real-time results and
+                    recommendations within
+                    seconds.
+                </p>
+
+                <div class="line line-purple"></div>
+
+            </div>
+
+
+            <div class="info">
+
+                <div class="info-icon orange">
+                    👨‍🌾
+                </div>
+
+                <h3>
+                    Farmer Friendly
+                </h3>
+
+                <p>
+                    Designed for everyone,
+                    especially farmers and
+                    agriculture lovers.
+                </p>
+
+                <div class="line line-orange"></div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= BOTTOM ================= -->
+
+    <div class="bottom">
+
+        🌿 🌱 🌿 🌱 🌿
+
+    </div>
+
+
+
+    <!-- ================= FILE NAME ================= -->
+
+    <script>
+
+        const fileInput =
+            document.getElementById("file");
+
+        const uploadTitle =
+            document.querySelector(".upload h3");
+
+        const uploadText =
+            document.querySelector(".upload p");
+
+
+        fileInput.addEventListener(
+            "change",
+            function () {
+
+                if (this.files.length > 0) {
+
+                    uploadTitle.textContent =
+                        "Image Selected ✓";
+
+                    uploadText.textContent =
+                        this.files[0].name;
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
+```

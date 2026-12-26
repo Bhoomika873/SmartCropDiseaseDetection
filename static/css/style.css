@@ -1,0 +1,1158 @@
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    min-height: 100vh;
+
+    color: #123d29;
+
+    overflow-x: hidden;
+
+    background:
+
+        radial-gradient(
+            circle at 10% 25%,
+            rgba(255, 240, 180, 0.7),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(180, 225, 255, 0.7),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            180deg,
+            #eefcff 0%,
+            #f8fff8 45%,
+            #f4fff4 100%
+        );
+
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar {
+
+    width: 94%;
+
+    max-width: 1400px;
+
+    height: 78px;
+
+    margin: 22px auto 0;
+
+    padding: 0 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    background:
+        linear-gradient(
+            90deg,
+            #063d27,
+            #075b2d,
+            #063d27
+        );
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 60, 30, 0.28);
+
+    position: relative;
+
+    z-index: 10;
+
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    color: white;
+
+}
+
+
+.logo-circle {
+
+    width: 52px;
+
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: white;
+
+    border-radius: 50%;
+
+    font-size: 30px;
+
+}
+
+
+.logo-text {
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+}
+
+
+.logo-text span {
+
+    color: #83d91b;
+
+}
+
+
+/* =====================================================
+   NAV LINKS
+===================================================== */
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    list-style: none;
+
+}
+
+
+.nav-links a {
+
+    text-decoration: none;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    padding: 12px 18px;
+
+    border-radius: 14px;
+
+    transition: 0.3s ease;
+
+}
+
+
+.nav-links a:hover {
+
+    background: rgba(255,255,255,0.12);
+
+}
+
+
+.nav-links .active {
+
+    background:
+        rgba(75, 170, 70, 0.35);
+
+}
+
+
+.register-btn {
+
+    background: #8de21b !important;
+
+    color: #064523 !important;
+
+    padding: 13px 21px !important;
+
+    border-radius: 13px !important;
+
+    box-shadow:
+        0 5px 15px rgba(80,160,20,0.3);
+
+}
+
+
+.register-btn:hover {
+
+    background: #a4ef3d !important;
+
+}
+
+
+/* =====================================================
+   DECORATIVE LEAVES
+===================================================== */
+
+.leaf-decoration {
+
+    position: absolute;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    opacity: 0.85;
+
+}
+
+
+.leaf-left {
+
+    left: -20px;
+
+    top: 160px;
+
+    font-size: 90px;
+
+    transform: rotate(-20deg);
+
+}
+
+
+.leaf-right {
+
+    right: -10px;
+
+    top: 150px;
+
+    font-size: 80px;
+
+    transform: rotate(25deg);
+
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+
+    width: 88%;
+
+    max-width: 1250px;
+
+    margin: 65px auto 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 70px;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+/* =====================================================
+   HERO LEFT
+===================================================== */
+
+.hero-content {
+
+    flex: 1;
+
+    max-width: 600px;
+
+}
+
+
+.agriculture-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 17px;
+
+    border-radius: 25px;
+
+    border: 1px solid #79bf56;
+
+    background: rgba(255,255,255,0.55);
+
+    color: #277b32;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    margin-bottom: 25px;
+
+}
+
+
+.hero-content h1 {
+
+    font-size: 54px;
+
+    line-height: 1.08;
+
+    color: #082f20;
+
+    margin-bottom: 25px;
+
+    letter-spacing: -1px;
+
+}
+
+
+.hero-content h1 span {
+
+    color: #16863d;
+
+}
+
+
+.tiny-leaf {
+
+    font-size: 28px !important;
+
+    color: #6fbe20 !important;
+
+}
+
+
+.hero-description {
+
+    max-width: 550px;
+
+    color: #536b61;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+
+}
+
+
+/* =====================================================
+   HERO FEATURE BOXES
+===================================================== */
+
+.hero-features {
+
+    display: flex;
+
+    gap: 15px;
+
+}
+
+
+.hero-feature {
+
+    min-width: 145px;
+
+    padding: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background: rgba(255,255,255,0.68);
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 8px 25px rgba(40,90,50,0.08);
+
+    color: #163d2b;
+
+    font-size: 14px;
+
+}
+
+
+.hero-feature strong {
+
+    font-size: 15px;
+
+}
+
+
+.feature-icon {
+
+    width: 43px;
+
+    height: 43px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #e2f7df;
+
+    color: #16863d;
+
+    font-size: 25px;
+
+}
+
+
+/* =====================================================
+   DETECTION CARD
+===================================================== */
+
+.detection-card {
+
+    width: 470px;
+
+    padding: 35px 35px 25px;
+
+    background: rgba(255,255,255,0.96);
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 55px rgba(20,70,40,0.18);
+
+    position: relative;
+
+}
+
+
+/* =====================================================
+   DETECTION ICON
+===================================================== */
+
+.detection-icon {
+
+    width: 105px;
+
+    height: 105px;
+
+    margin: -65px auto 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #43a047,
+            #8bd51c
+        );
+
+    border: 10px solid white;
+
+    box-shadow:
+        0 8px 25px rgba(50,130,50,0.22);
+
+    font-size: 43px;
+
+}
+
+
+/* =====================================================
+   CARD HEADING
+===================================================== */
+
+.detection-card h2 {
+
+    color: #082f20;
+
+    font-size: 29px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.title-decoration {
+
+    color: #269440;
+
+    font-size: 18px;
+
+    margin: 8px 0 12px;
+
+}
+
+
+.card-description {
+
+    color: #66776e;
+
+    line-height: 1.6;
+
+    font-size: 16px;
+
+    margin-bottom: 22px;
+
+}
+
+
+/* =====================================================
+   UPLOAD BOX
+===================================================== */
+
+.upload-box {
+
+    display: block;
+
+    padding: 25px 15px;
+
+    border: 2px dashed #4bb44e;
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fbfffb,
+            #f3fff1
+        );
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+}
+
+
+.upload-box:hover {
+
+    background: #ecfae9;
+
+    border-color: #188a39;
+
+    transform: translateY(-2px);
+
+}
+
+
+.upload-cloud {
+
+    font-size: 42px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.upload-box h3 {
+
+    color: #0c3725;
+
+    font-size: 19px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.upload-box p {
+
+    color: #65776e;
+
+    font-size: 14px;
+
+    margin-bottom: 8px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+}
+
+
+.upload-box span {
+
+    color: #87958d;
+
+    font-size: 13px;
+
+}
+
+
+input[type="file"] {
+
+    display: none;
+
+}
+
+
+/* =====================================================
+   PREDICT BUTTON
+===================================================== */
+
+.predict-button {
+
+    width: 100%;
+
+    height: 58px;
+
+    margin-top: 20px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #006b35,
+            #38a938,
+            #78cf18
+        );
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 18px rgba(30,130,50,0.25);
+
+    transition: 0.3s ease;
+
+}
+
+
+.predict-button:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 25px rgba(30,130,50,0.32);
+
+}
+
+
+.search-icon {
+
+    margin-right: 10px;
+
+    font-size: 20px;
+
+}
+
+
+/* =====================================================
+   SECURITY
+===================================================== */
+
+.security-message {
+
+    margin-top: 18px;
+
+    color: #6b7972;
+
+    font-size: 12px;
+
+}
+
+
+/* =====================================================
+   WHY CHOOSE US
+===================================================== */
+
+.why-section {
+
+    width: 90%;
+
+    max-width: 1150px;
+
+    margin: 20px auto 60px;
+
+    text-align: center;
+
+}
+
+
+.why-label {
+
+    color: #23803a;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.why-section h2 {
+
+    color: #101c17;
+
+    font-size: 35px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.why-section h2 span {
+
+    color: #238b3d;
+
+}
+
+
+.why-decoration {
+
+    color: #2a9b43;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* =====================================================
+   FEATURE CARDS
+===================================================== */
+
+.feature-cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 25px;
+
+}
+
+
+.info-card {
+
+    min-height: 265px;
+
+    padding: 30px 22px;
+
+    background: rgba(255,255,255,0.9);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 30px rgba(30,80,40,0.10);
+
+    transition: 0.3s ease;
+
+}
+
+
+.info-card:hover {
+
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 18px 35px rgba(30,80,40,0.15);
+
+}
+
+
+/* =====================================================
+   INFO ICON
+===================================================== */
+
+.info-icon {
+
+    width: 75px;
+
+    height: 75px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    font-size: 34px;
+
+}
+
+
+.green-icon {
+
+    background: #dff5e2;
+
+}
+
+
+.blue-icon {
+
+    background: #e2ecff;
+
+}
+
+
+.purple-icon {
+
+    background: #eee2ff;
+
+}
+
+
+.orange-icon {
+
+    background: #fff0d9;
+
+}
+
+
+/* =====================================================
+   CARD TEXT
+===================================================== */
+
+.info-card h3 {
+
+    font-size: 17px;
+
+    margin-bottom: 12px;
+
+    color: #153a29;
+
+}
+
+
+.info-card p {
+
+    color: #68776f;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   CARD BOTTOM LINES
+===================================================== */
+
+.card-line {
+
+    width: 55px;
+
+    height: 3px;
+
+    margin: 18px auto 0;
+
+    border-radius: 5px;
+
+}
+
+
+.green-line {
+
+    background: #159447;
+
+}
+
+
+.blue-line {
+
+    background: #3288e8;
+
+}
+
+
+.purple-line {
+
+    background: #8037e8;
+
+}
+
+
+.orange-line {
+
+    background: #f09b19;
+
+}
+
+
+/* =====================================================
+   BOTTOM DECORATION
+===================================================== */
+
+.bottom-decoration {
+
+    height: 65px;
+
+    background:
+        linear-gradient(
+            175deg,
+            transparent 30%,
+            #237a36 31%,
+            #237a36 50%,
+            #4fae35 51%,
+            #4fae35 75%,
+            #86cf31 76%
+        );
+
+    color: white;
+
+    font-size: 28px;
+
+    text-align: center;
+
+    padding-top: 25px;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1050px) {
+
+    .hero {
+
+        width: 92%;
+
+        gap: 40px;
+
+    }
+
+
+    .hero-content h1 {
+
+        font-size: 45px;
+
+    }
+
+
+    .detection-card {
+
+        width: 420px;
+
+    }
+
+
+    .feature-cards {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 850px) {
+
+    .navbar {
+
+        height: auto;
+
+        padding: 15px 20px;
+
+        flex-direction: column;
+
+        gap: 15px;
+
+    }
+
+
+    .nav-links {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+    }
+
+
+    .hero {
+
+        flex-direction: column;
+
+        text-align: center;
+
+        margin-top: 80px;
+
+    }
+
+
+    .hero-content {
+
+        max-width: 700px;
+
+    }
+
+
+    .hero-description {
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
+
+
+    .hero-features {
+
+        justify-content: center;
+
+    }
+
+
+    .detection-card {
+
+        width: min(470px, 95%);
+
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .logo-text {
+
+        font-size: 17px;
+
+    }
+
+
+    .logo-circle {
+
+        width: 43px;
+
+        height: 43px;
+
+        font-size: 24px;
+
+    }
+
+
+    .nav-links {
+
+        gap: 4px;
+
+    }
+
+
+    .nav-links a {
+
+        padding: 8px 9px;
+
+        font-size: 13px;
+
+    }
+
+
+    .hero {
+
+        width: 94%;
+
+    }
+
+
+    .hero-content h1 {
+
+        font-size: 37px;
+
+    }
+
+
+    .hero-features {
+
+        flex-direction: column;
+
+    }
+
+
+    .hero-feature {
+
+        justify-content: center;
+
+    }
+
+
+    .detection-card {
+
+        padding: 30px 20px 22px;
+
+    }
+
+
+    .feature-cards {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .why-section h2 {
+
+        font-size: 28px;
+
+    }
+
+}

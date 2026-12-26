@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Smart Crop Disease Detection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">🌱</div>
+
+            <div>
+                <span>Smart <b>Crop Disease</b></span>
+                <span>Detection</span>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">🏠 Home</a></li>
+            <li><a href="/about">ℹ️ About</a></li>
+            <li><a href="/contact">📞 Contact</a></li>
+            <li><a href="/login" class="active">🔐 Login</a></li>
+            <li><a href="/register" class="register-btn">📝 Register</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- Login Section -->
+    <section class="login-section">
+
+        <div class="login-container">
+
+            <!-- Left Side -->
+            <div class="login-info">
+
+                <div class="plant-icon">🌿</div>
+
+                <h1>Welcome Back!</h1>
+
+                <p>
+                    Login to access your Smart Crop Disease Detection
+                    dashboard and protect your crops with AI-powered technology.
+                </p>
+
+                <div class="features">
+                    <div>🌱 AI-Powered Detection</div>
+                    <div>🔬 Identify Crop Diseases</div>
+                    <div>📊 Get Smart Recommendations</div>
+                </div>
+
+            </div>
+
+
+            <!-- Right Side -->
+            <div class="login-card">
+
+                <h2>Login</h2>
+
+                <p class="subtitle">
+                    Welcome back! Please login to your account.
+                </p>
+
+                <form action="/login" method="POST">
+
+                    <div class="input-group">
+                        <label for="email">📧 Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="password">🔒 Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="login-options">
+
+                        <label class="remember">
+                            <input type="checkbox">
+                            Remember me
+                        </label>
+
+                        <a href="#">Forgot Password?</a>
+
+                    </div>
+
+
+                    <button type="submit" class="login-btn">
+                        Login 🌱
+                    </button>
+
+                </form>
+
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+
+                <p class="register-text">
+                    Don't have an account?
+                    <a href="/register">Create Account</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</body>
+</html>

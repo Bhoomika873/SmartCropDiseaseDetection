@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Crop Disease Detection</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #d9f7b8,
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at bottom right,
+                    #bdebf5,
+                    transparent 40%
+                ),
+                linear-gradient(
+                    135deg,
+                    #eefbdc,
+                    #d9f6f5
+                );
+
+            color: #073b2a;
+
+        }
+
+
+        /* NAVBAR */
+
+        .navbar {
+
+            width: 88%;
+
+            margin: 22px auto;
+
+            padding: 15px 25px;
+
+            background: #07552f;
+
+            border-radius: 25px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            box-shadow:
+                0 12px 30px rgba(0,70,40,0.25);
+
+        }
+
+
+        .logo {
+
+            color: white;
+
+            font-size: 23px;
+
+            font-weight: 700;
+
+        }
+
+
+        .logo span {
+
+            color: #8eea0b;
+
+        }
+
+
+        .back-btn {
+
+            text-decoration: none;
+
+            color: #063c24;
+
+            background: #8eea0b;
+
+            padding: 12px 20px;
+
+            border-radius: 12px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* MAIN */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 900px;
+
+            margin: 55px auto;
+
+            text-align: center;
+
+        }
+
+
+        .container h1 {
+
+            font-size: 42px;
+
+            color: #07552f;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .container > p {
+
+            font-size: 18px;
+
+            color: #52665a;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        /* UPLOAD CARD */
+
+        .upload-card {
+
+            background: rgba(255,255,255,0.9);
+
+            padding: 45px;
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 25px 60px rgba(0,80,50,0.18);
+
+        }
+
+
+        .upload-icon {
+
+            font-size: 70px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .upload-card h2 {
+
+            color: #07552f;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .upload-card p {
+
+            color: #66776d;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        /* DROP AREA */
+
+        .drop-area {
+
+            border: 3px dashed #70b95b;
+
+            border-radius: 20px;
+
+            padding: 45px 20px;
+
+            background: #f5fff1;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+        }
+
+
+        .drop-area:hover {
+
+            background: #ecfbe5;
+
+            border-color: #16833d;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        .drop-area.dragover {
+
+            background: #e4f8d9;
+
+            border-color: #07552f;
+
+        }
+
+
+        .drop-area span {
+
+            display: block;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            color: #07552f;
+
+        }
+
+
+        .drop-area small {
+
+            display: block;
+
+            margin-top: 8px;
+
+            color: #78877f;
+
+        }
+
+
+        #leaf_image {
+
+            display: none;
+
+        }
+
+
+        /* PREVIEW */
+
+        .preview {
+
+            display: none;
+
+            margin-top: 25px;
+
+        }
+
+
+        .preview img {
+
+            max-width: 300px;
+
+            max-height: 280px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.15);
+
+        }
+
+
+        .file-name {
+
+            margin-top: 12px;
+
+            color: #07552f;
+
+            font-weight: 600;
+
+        }
+
+
+        /* BUTTON */
+
+        .analyze-btn {
+
+            margin-top: 25px;
+
+            padding: 16px 35px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #07552f,
+                    #179447
+                );
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 20px rgba(7,85,47,0.25);
+
+            transition: 0.3s;
+
+        }
+
+
+        .analyze-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 12px 25px rgba(7,85,47,0.35);
+
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+
+                width: 94%;
+
+                padding: 14px;
+
+            }
+
+
+            .container {
+
+                width: 94%;
+
+            }
+
+
+            .container h1 {
+
+                font-size: 32px;
+
+            }
+
+
+            .upload-card {
+
+                padding: 30px 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            🌱 Smart <span>Crop Disease</span> Detection
+
+        </div>
+
+
+        <a href="/dashboard" class="back-btn">
+
+            ← Dashboard
+
+        </a>
+
+    </nav>
+
+
+    <main class="container">
+
+        <h1>
+
+            AI Crop Disease Detection 🤖
+
+        </h1>
+
+
+        <p>
+
+            Upload a clear image of your crop leaf for analysis.
+
+        </p>
+
+
+        <div class="upload-card">
+
+            <div class="upload-icon">
+
+                🌿
+
+            </div>
+
+
+            <h2>
+
+                Upload Leaf Image
+
+            </h2>
+
+
+            <p>
+
+                Supported formats: JPG, JPEG, PNG, WEBP
+
+            </p>
+
+
+            <form
+                action="/upload"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+
+                <label
+                    for="leaf_image"
+                    class="drop-area"
+                    id="dropArea"
+                >
+
+                    <span>
+
+                        📷 Click to choose a leaf image
+
+                    </span>
+
+
+                    <small>
+
+                        or drag & drop your image here
+
+                    </small>
+
+
+                    <input
+                        type="file"
+                        id="leaf_image"
+                        name="leaf_image"
+                        accept="image/png,image/jpeg,image/webp"
+                        required
+                    >
+
+                </label>
+
+
+                <div class="preview" id="preview">
+
+                    <img
+                        id="previewImage"
+                        src=""
+                        alt="Leaf Preview"
+                    >
+
+                    <div
+                        class="file-name"
+                        id="fileName"
+                    ></div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="analyze-btn"
+                >
+
+                    🔬 Analyze Leaf
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const fileInput =
+            document.getElementById("leaf_image");
+
+        const dropArea =
+            document.getElementById("dropArea");
+
+        const preview =
+            document.getElementById("preview");
+
+        const previewImage =
+            document.getElementById("previewImage");
+
+        const fileName =
+            document.getElementById("fileName");
+
+
+        fileInput.addEventListener(
+            "change",
+            function () {
+
+                showPreview(this.files[0]);
+
+            }
+        );
+
+
+        function showPreview(file) {
+
+            if (!file) {
+                return;
+            }
+
+
+            if (!file.type.startsWith("image/")) {
+
+                alert("Please select an image file.");
+
+                fileInput.value = "";
+
+                return;
+
+            }
+
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                function (event) {
+
+                    previewImage.src =
+                        event.target.result;
+
+                    preview.style.display =
+                        "block";
+
+                    fileName.textContent =
+                        file.name;
+
+                };
+
+
+            reader.readAsDataURL(file);
+
+        }
+
+
+        /* DRAG AND DROP */
+
+        dropArea.addEventListener(
+            "dragover",
+            function (event) {
+
+                event.preventDefault();
+
+                dropArea.classList.add("dragover");
+
+            }
+        );
+
+
+        dropArea.addEventListener(
+            "dragleave",
+            function () {
+
+                dropArea.classList.remove("dragover");
+
+            }
+        );
+
+
+        dropArea.addEventListener(
+            "drop",
+            function (event) {
+
+                event.preventDefault();
+
+                dropArea.classList.remove("dragover");
+
+
+                const files =
+                    event.dataTransfer.files;
+
+
+                if (files.length > 0) {
+
+                    fileInput.files = files;
+
+                    showPreview(files[0]);
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
